@@ -14,5 +14,13 @@ resource "aws_db_proxy_default_target_group" "db_proxy_default_target_groups" {
       session_pinning_filters      = connection_pool_config.value.session_pinning_filters
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 
